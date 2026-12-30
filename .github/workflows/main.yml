@@ -1,4 +1,4 @@
-name: Build NovaStream TV v9
+name: Build NovaStream TV v10
 
 on:
   push:
@@ -21,10 +21,10 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Unzip NovaStreamTV v9
+      - name: Unzip NovaStreamTV v10
         run: |
           rm -rf extracted
-          unzip -q -o NovaStreamTV_FINAL_v9.zip -d extracted
+          unzip -q -o NovaStreamTV_FINAL_v10.zip -d extracted
           chmod +x extracted/NovaStreamTV/gradlew
 
       - name: Configure permanent signing (if Secrets exist)
@@ -63,12 +63,12 @@ jobs:
         if: steps.signing.outputs.signed == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: NovaStreamTV-v9-release-signed-apk
+          name: NovaStreamTV-v10-release-signed-apk
           path: extracted/NovaStreamTV/app/build/outputs/apk/release/*.apk
 
       - name: Upload Debug APK
         if: steps.signing.outputs.signed != 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: NovaStreamTV-v9-debug-apk
+          name: NovaStreamTV-v10-debug-apk
           path: extracted/NovaStreamTV/app/build/outputs/apk/debug/*.apk
