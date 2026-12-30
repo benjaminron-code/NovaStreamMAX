@@ -1,1 +1,44 @@
-unzip -q NovaStreamTV_Redesign_v3.zip -d build_src
+name: Build NovaStream TV v3 APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract NovaStreamTV v3 ZIP
+        run: |
+          if [ ! -f "NovaStreamTV_Redesign_v3.zip" ]; then
+            echo "ERROR: NovaStreamTV_Redesign_v3.zip not found in repo root!"
+            exit 1
+          fi
+          rm -rf build_src
+          mkdir -p build_src
+          unzip -q NovaStreamTV_Redesign_v3.zip -d build_src
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build Debug APK
+        working-directory: build_src/NovaStreamTV
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Upload Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NovaStreamTV-v3-debug-apk
+          path: build_src/NovaStreamTV/app/build/outputs/apk/debug/*.apk
