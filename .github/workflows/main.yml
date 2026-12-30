@@ -1,4 +1,4 @@
-name: Build NovaStream TV v3 APK
+name: Build NovaStream TV v5 APK
 
 on:
   push:
@@ -12,15 +12,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract NovaStreamTV v3 ZIP
+      - name: Extract NovaStreamTV v5 ZIP
         run: |
-          if [ ! -f "NovaStreamTV_Redesign_v3.zip" ]; then
-            echo "ERROR: NovaStreamTV_Redesign_v3.zip not found in repo root!"
-            exit 1
-          fi
           rm -rf build_src
           mkdir -p build_src
-          unzip -q NovaStreamTV_Redesign_v3.zip -d build_src
+          unzip -q NovaStreamTV_FINAL_v5.zip -d build_src
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -40,5 +36,5 @@ jobs:
       - name: Upload Debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: NovaStreamTV-v3-debug-apk
+          name: NovaStreamTV-v5-APK
           path: build_src/NovaStreamTV/app/build/outputs/apk/debug/*.apk
